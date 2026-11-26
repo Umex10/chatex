@@ -42,7 +42,7 @@ const Home = () => {
 
         {/* Inline composer — desktop only */}
         <div className='hidden md:block p-3 w-full border-y'>
-          <ShoutComposer placeholder="What's new to you?"
+          <ShoutComposer placeholder="What do you want to shout?"
             variant='DEFAULT' />
         </div>
 
@@ -58,8 +58,8 @@ const Home = () => {
 
       {/* Floating compose button — mobile only */}
       <CreateShout variant='DEFAULT'>
-        <Button className="fixed right-6 bottom-24 h-12 w-12 rounded-full bg-violet-500 md:hidden [&_svg]:!size-6">
-          <PencilLine className="w-8 h-8 text-white" />
+        <Button className="fixed right-6 bottom-24 h-12 w-12 rounded-full bg-signal text-ink md:hidden [&_svg]:!size-6">
+          <PencilLine className="w-8 h-8 text-ink" />
         </Button>
       </CreateShout>
     </div>

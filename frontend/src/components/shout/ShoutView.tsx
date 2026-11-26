@@ -42,7 +42,7 @@ export function ShoutView({quotedShoutId, name, username, avatar, text, images, 
                 variant="secondary"
                 className="p-0 bg-transparent border-none shadow-none hover:bg-transparent"
               >
-                <BadgeCheck className="w-5 h-5 text-white" />
+                <BadgeCheck className="w-5 h-5 text-foreground" />
               </Badge>
 
               <span className='max-w-[80px] truncate 

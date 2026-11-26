@@ -16,4 +16,7 @@ COPY --from=builder /app/target/*.jar app.jar
 
 EXPOSE 8080
 
+# Keep the JVM inside a 512 MB free-tier container
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k"
+
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -96,7 +96,7 @@ export function AppSidebar() {
           <div className='p-0 m-0 hidden md:flex justify-start
             items-center gap-2'>
             <Image
-              src="/chatex4.png"
+              src="/chatex-logo.svg"
               width={50}
               height={70}
               alt="Chatex Logo"
@@ -109,7 +109,7 @@ export function AppSidebar() {
             <div className="flex-1 flex flex-col items-start w-full md:flex gap-2">
 
               {/* mobile screens */}
-              <div className="md:hidden w-14 h-14 rounded-full border-4 border-black overflow-hidden bg-zinc-900">
+              <div className="md:hidden w-14 h-14 rounded-full border-4 border-background overflow-hidden bg-card">
                 <CldImage
                   width="56"
                   height="56"
@@ -205,7 +205,7 @@ export function AppSidebar() {
                 <SidebarMenuItem>
                   <CreateShout variant="DEFAULT">
                     <SidebarMenuButton className="h-12 px-2 group-data-[collapsible=icon]:!h-12 group-data-[collapsible=icon]:!w-12 
-                    bg-violet-500 text-white rounded-full [&>svg]:!size-7">
+                    bg-signal text-ink rounded-full [&>svg]:!size-7">
                       <PencilLine className="w-6 h-6 group-[:not([data-collapsible=icon])]:hidden " />
                       <span className="w-full text-xl  font-bold
                       group-data-[collapsible=icon]:hidden group-[:not([data-collapsible=icon])]:text-center">Shout</span>
@@ -227,7 +227,7 @@ export function AppSidebar() {
                   className="hidden md:flex h-14 px-2 group-data-[collapsible=icon]:!h-14 group-data-[collapsible=icon]:!w-14"
                   tooltip="Account"
                 >
-                  <div className="w-14 h-14 bg-gray-200 rounded-full shrink-0 overflow-hidden flex items-center justify-center">
+                  <div className="w-14 h-14 bg-muted rounded-full shrink-0 overflow-hidden flex items-center justify-center">
                     <CldImage
                       width="56"
                       height="56"
@@ -245,7 +245,7 @@ export function AppSidebar() {
                     <span className="text-lg font-medium truncate w-full">
                       {user?.name ?? "Load..."}
                     </span>
-                    <span className="text-base text-gray-500 truncate w-full"
+                    <span className="text-base text-muted-foreground truncate w-full"
                       data-testid="username-in-sidebar">
                       {user?.username ? `@${user.username}` : "@..."}
                     </span>

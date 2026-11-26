@@ -21,6 +21,7 @@ import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { ShoutView } from './ShoutView';
 import TrashButton from '../shared/TrashButton';
+import { useGetUserQuery } from '@redux/api/apis/userApi';
 
 
 /** Formats large numbers to short human-readable strings (e.g. 1500 → 1.5K). */
@@ -52,6 +53,8 @@ const ShoutInstance = (data: Shout) => {
   const [imageUrl, setImageUrl] = useState("");
 
   const router = useRouter();
+  const { data: me } = useGetUserQuery(undefined);
+  const isOwnShout = me?.username === username;
   const pathname = usePathname();
   const isOnShoutPage = pathname.includes(id);
 
@@ -125,7 +128,7 @@ const ShoutInstance = (data: Shout) => {
         <Activity className='w-4 h-4'></Activity>
         <span className='text-sm'>
           Commented on {" "}
-          <span className='font-bold text-violet-400'>{commentedShoutUsername}</span>
+          <span className='font-bold text-signal-text'>{commentedShoutUsername}</span>
           {" "} Shout
         </span>
       </div>
@@ -149,7 +152,7 @@ const ShoutInstance = (data: Shout) => {
                 className="p-0 bg-transparent border-none shadow-none
                  hover:bg-transparent"
               >
-                <BadgeCheck className="w-5 h-5 text-white" />
+                <BadgeCheck className="w-5 h-5 text-foreground" />
               </Badge>
 
 
@@ -172,7 +175,7 @@ const ShoutInstance = (data: Shout) => {
                 />
               </div>
 
-              <TrashButton deleteQuery={() => deleteShout(id)}></TrashButton>
+              {isOwnShout && <TrashButton deleteQuery={() => deleteShout(id)}></TrashButton>}
             </div>
 
           </div>
@@ -285,7 +288,7 @@ const ShoutInstance = (data: Shout) => {
                     {reShoutsCountView > 0 && (
                       <span className={`text-sm transition-colors ${userReShoutingTheShoutView
                         ? 'text-green-400'
-                        : 'text-zinc-500 group-hover:text-green-400'
+                        : 'text-muted-foreground group-hover:text-green-400'
                         }`}>
                         {formatCount(reShoutsCountView)}
                       </span>
@@ -300,14 +303,14 @@ const ShoutInstance = (data: Shout) => {
                         fill={userLikingTheShoutView ? 'currentColor' : 'none'}
                         className={`w-[18px] h-[18px] transition-colors ${userLikingTheShoutView
                           ? 'text-pink-500'
-                          : 'text-zinc-500 group-hover:text-pink-500'
+                          : 'text-muted-foreground group-hover:text-pink-500'
                           }`}
                       />
                     </div>
                     {likesCountView > 0 && (
                       <span className={`text-sm transition-colors ${userLikingTheShoutView
                         ? 'text-pink-500'
-                        : 'text-zinc-500 group-hover:text-pink-500'
+                        : 'text-muted-foreground group-hover:text-pink-500'
                         }`}>
                         {formatCount(likesCountView)}
                       </span>
@@ -317,18 +320,18 @@ const ShoutInstance = (data: Shout) => {
                 <li>
                   <div className='group inline-flex flex-row items-center gap-1 cursor-pointer select-none'
                     onClick={(e) => e.stopPropagation()}>
-                    <div className='p-2 rounded-full transition-colors group-hover:bg-violet-400/10'>
+                    <div className='p-2 rounded-full transition-colors group-hover:bg-signal/15'>
                       <CreateShout variant='COMMENT' commentedShoutId={id} incrementCommentCounter={setCommentsCountview}>
                         <MessageCircle
                           className={`w-[18px] h-[18px] transition-colors
-                         text-zinc-500 group-hover:text-violet-400`}
+                         text-muted-foreground group-hover:text-signal-text`}
                         />
                       </CreateShout>
 
                     </div>
                     {commentsCountView > 0 && (
                       <span className={`text-sm transition-colors
-                     text-zinc-500 group-hover:text-violet-400`}>
+                     text-muted-foreground group-hover:text-signal-text`}>
                         {formatCount(commentsCountView)}
                       </span>
                     )}

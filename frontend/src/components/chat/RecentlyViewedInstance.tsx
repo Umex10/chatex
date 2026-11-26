@@ -27,13 +27,13 @@ const RecentlyViewedUser = ({ name, username, avatar }: RecommendationArgs) => {
   const {handleCreateChat} = useChat();
 
   return (
-    <div className='w-full py-2 flex flex-row items-center gap-2 hover:bg-gray-800 
+    <div className='w-full py-2 flex flex-row items-center gap-2 hover:bg-muted 
     transition ease-out duration-400'
       onClick={() => handleCreateChat(username)}>
 
       {/* Avatar */}
-      <div className="relative w-15 h-15 rounded-full border-4 border-black 
-      overflow-hidden bg-zinc-900">
+      <div className="relative w-15 h-15 rounded-full border-4 border-background 
+      overflow-hidden bg-card">
         <CldImage
           width="56"
           height="56" 

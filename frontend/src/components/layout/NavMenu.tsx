@@ -50,7 +50,7 @@ const NavMenu = () => {
                   href={item.href}
                   className={cn(
                     `flex flex-col items-center justify-center transition-colors 
-                    hover:text-violet focus:text-violet px-4 py-4`
+                    hover:text-foreground focus:text-foreground px-4 py-4`
                   )}
                   onClick={(e) => {
                     if (isActive) {

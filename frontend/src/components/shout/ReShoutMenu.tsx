@@ -48,7 +48,7 @@ export function ReShoutMenu({ isReShouted, onReShout, quotedShout }: ReShoutMenu
         <Repeat2
           className={`w-[18px] h-[18px] transition-colors ${isReShouted
               ? "text-green-400"
-              : "text-zinc-500 group-hover:text-green-400"
+              : "text-muted-foreground group-hover:text-green-400"
             }`}
         />
       </div>

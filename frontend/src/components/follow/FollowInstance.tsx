@@ -45,7 +45,7 @@ const FollowInstance = ({ userData, variant }: FollowInstanceArgs) => {
 
   return (
     <>
-      <div className='w-full px-3 py-5 flex flex-row items-start gap-2 hover:bg-gray-800 
+      <div className='w-full px-3 py-5 flex flex-row items-start gap-2 hover:bg-muted 
       transition ease-out duration-400 cursor-pointer'
         onClick={(e) => {
           e.stopPropagation();
@@ -73,8 +73,8 @@ const FollowInstance = ({ userData, variant }: FollowInstanceArgs) => {
         }}>
 
         {/* Avatar */}
-        <div className="relative w-13 h-13 rounded-full border-4 border-black 
-      overflow-hidden bg-zinc-900">
+        <div className="relative w-13 h-13 rounded-full border-4 border-background 
+      overflow-hidden bg-card">
           <CldImage
             width="56"
             height="56"
@@ -109,11 +109,11 @@ const FollowInstance = ({ userData, variant }: FollowInstanceArgs) => {
 
                 {/* "Follows You" Badge */}
                 {targetFollowingUser &&
-                  <span className='p-1 bg-gray-800 text-xs rounded whitespace-nowrap'>Follows you</span>}
+                  <span className='p-1 bg-muted text-xs rounded whitespace-nowrap'>Follows you</span>}
 
                 {/* "Silenced You" Badge */}
                 {targetSilencingUser &&
-                  <span className='p-1 bg-gray-800 text-xs text-red-400 rounded whitespace-nowrap'>Silenced you</span>}
+                  <span className='p-1 bg-muted text-xs text-red-400 rounded whitespace-nowrap'>Silenced you</span>}
 
               </div>
             </div>

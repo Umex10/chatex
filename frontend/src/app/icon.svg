@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chatex">
+  <path d="M10 6h44a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H26L12 60V48h-2a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#ffd23f" stroke="#15233b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M29 15h8l-1.6 18h-4.8z" fill="#15233b"/>
+  <circle cx="33" cy="39.5" r="3.5" fill="#15233b"/>
+</svg>

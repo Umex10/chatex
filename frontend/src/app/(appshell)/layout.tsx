@@ -7,7 +7,6 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/layout/Sidebar"
 
 import { CustomTrigger } from '@/components/layout/CustomTrigger'
-import { Button } from '@/components/ui/button'
 
 import NavMenu from '@/components/layout/NavMenu'
 import Image from 'next/image'
@@ -78,7 +77,7 @@ export const Layout = ({
                 {/* center slot: brand logo */}
                 <div className='flex flex-1 justify-center'>
                   <Image
-                    src="/chatex4.png"
+                    src="/chatex-logo.svg"
                     width={50}
                     height={70}
                     alt="Chatex Logo"
@@ -105,61 +104,22 @@ export const Layout = ({
                   {!isSearchPage ? (
                     <SearchUsersInput variant='ACCOUNT'></SearchUsersInput>
                   ) : (
-                    <div className='h-1 w-full bg-violet-500 '></div>
+                    <div className='h-1 w-full'></div>
                   )}
 
-                  {/* trends section with list items and show-more action */}
-                  <div className="relative">
-                    <section className="overflow-hidden rounded-2xl bg-secondary/50">
-                      <h2 className="py-3 px-4 text-xl font-extrabold">Trends für dich</h2>
-                      <div className="flex flex-col">
-                        {[
-                          { category: "Technologie · Trending", title: "#NextJS", posts: "12.5K Posts" },
-                          { category: "Laufen · Trending", title: "Bundesliga", posts: "45K Posts" },
-                          { category: "Wirtschaft · Trending", title: "Wahlen", posts: "120K Posts" },
-                        ].map((trend, i) => (
-                          <Button variant="outline" key={i} className="py-3 px-4 text-left transition hover:bg-secondary">
-                            <p className="text-xs text-muted-foreground">{trend.category}</p>
-                            <p className="font-bold">{trend.title}</p>
-                            <p className="text-xs text-muted-foreground">{trend.posts}</p>
-                          </Button>
-                        ))}
-                      </div>
-                      <Button variant="secondary" className="py-4 px-4 w-full text-sm text-left text-primary hover:bg-secondary">
-                        Mehr anzeigen
-                      </Button>
-                    </section>
-                    {/* Coming Soon Badge Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <span className="bg-black/70 text-white text-lg font-bold px-6 py-2 rounded-2xl shadow-lg" style={{backdropFilter: 'blur(2px)'}}>Coming Soon</span>
-                    </div>
-                  </div>
-
-                  <div className="relative">
-                    <section className="overflow-hidden rounded-2xl bg-secondary/50 mt-4">
-                      <h2 className="py-3 px-4 text-xl font-extrabold">Trends for you</h2>
-                      <div className="flex flex-col">
-                        {[
-                          { category: "Technologie · Trending", title: "#NextJS", posts: "12.5K Posts" },
-                          { category: "Laufen · Trending", title: "Bundesliga", posts: "45K Posts" },
-                          { category: "Wirtschaft · Trending", title: "Wahlen", posts: "120K Posts" },
-                        ].map((trend, i) => (
-                          <Button variant="outline" key={i} className="py-3 px-4 text-left transition hover:bg-secondary">
-                            <p className="text-xs text-muted-foreground">{trend.category}</p>
-                            <p className="font-bold">{trend.title}</p>
-                            <p className="text-xs text-muted-foreground">{trend.posts}</p>
-                          </Button>
-                        ))}
-                      </div>
-                      <Button variant="secondary" className="py-4 px-4 w-full text-sm text-left text-primary hover:bg-secondary">
-                        Mehr anzeigen
-                      </Button>
-                    </section>
-                    {/* Coming Soon Badge Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <span className="bg-black/70 text-white text-lg font-bold px-6 py-2 rounded-2xl shadow-lg" style={{backdropFilter: 'blur(2px)'}}>Coming Soon</span>
-                    </div>
-                  </div>
+                  <section className="rounded-lg border border-border p-4">
+                    <h2 className="text-lg font-extrabold">About Chatex</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      A learning project by Umejr Dzinovic: Next.js on the front,
+                      Java and Spring Boot on the back, PostgreSQL in Docker.
+                    </p>
+                    <a
+                      href="https://github.com/Umex10/chatex"
+                      className="mt-3 inline-block border-b-2 border-signal text-sm font-semibold"
+                    >
+                      Source code on GitHub
+                    </a>
+                  </section>
                 </aside>
               )}
               {/* mobile bottom navigation that stays fixed on small screens */}

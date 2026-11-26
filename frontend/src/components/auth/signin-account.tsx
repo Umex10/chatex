@@ -190,7 +190,7 @@ export function SignInAcc({ children }: SignInAccountProps) {
                                 type="submit"
                                 disabled={!form.formState.isValid}
                                 data-testid="confirm-sign-in-button"
-                                className="flex-1 bg-violet-600 dark:text-white dark:bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed dark:hover:bg-violet-700"
+                                className="flex-1 bg-signal text-ink dark:bg-signal dark:text-ink hover:bg-signal/85 dark:hover:bg-signal/85 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 Sign In
                             </Button>

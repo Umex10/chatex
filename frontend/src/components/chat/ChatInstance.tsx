@@ -49,16 +49,16 @@ const ChatInstance = ({ meUser, chatId, avatar, name, lastMessage, unseenMessage
   const isLastMessageFromMe = meUser.username === lastMessage?.senderUsername;
 
   return (
-    <div className={`px-3 py-5 w-full flex flex-row items-center gap-2 hover:bg-gray-800 
-    ${isSameChat ? "bg-gray-800/50" : ""} transition ease-out duration-400`}
+    <div className={`px-3 py-5 w-full flex flex-row items-center gap-2 hover:bg-muted 
+    ${isSameChat ? "bg-muted/50" : ""} transition ease-out duration-400`}
       onClick={() => {
         if (!isSameChat) {
           router.push(`/chat/${tab}/${chatId}`)
         }
       }}>
 
-      <div className="relative w-15 h-15 rounded-full border-4 border-black 
-      overflow-hidden bg-zinc-900">
+      <div className="relative w-15 h-15 rounded-full border-4 border-background 
+      overflow-hidden bg-card">
         <CldImage
           width="56"
           height="56"

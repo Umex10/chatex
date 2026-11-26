@@ -176,7 +176,7 @@ export function ShoutComposer({ onSubmitted, placeholder, submitText = "Shout", 
                   <FormControl>
                     <Textarea
                       placeholder={placeholder}
-                      className="placeholder:text-zinc-500 placeholder:text-lg text-lg max-h-[400px] min-h-[80px] resize-none border-none focus-visible:ring-0 p-0"
+                      className="placeholder:text-muted-foreground placeholder:text-lg text-lg max-h-[400px] min-h-[80px] resize-none border-none focus-visible:ring-0 p-0"
                       {...field}
                     />
                   </FormControl>
@@ -212,7 +212,7 @@ export function ShoutComposer({ onSubmitted, placeholder, submitText = "Shout", 
 
             <div className="w-full flex flex-row justify-between items-center mt-1 border-t pt-2">
               {/* Toolbar: Image, Emoji, Location */}
-              <div className="flex items-center gap-1 text-violet-500">
+              <div className="flex items-center gap-1 text-signal-text">
                 <Button
                   type="button"
                   variant="ghost"
@@ -257,7 +257,7 @@ export function ShoutComposer({ onSubmitted, placeholder, submitText = "Shout", 
               {/* Submit Button */}
               <Button
                 type="submit"
-                className="bg-violet-500 hover:bg-violet-600 rounded-full px-6 font-bold"
+                className="bg-signal text-ink hover:bg-signal/85 rounded-full px-6 font-bold"
                 disabled={isLoadingShout || isLoadingComment || !form.formState.isDirty || !form.formState.isValid}
               >
                 {submitText}
@@ -307,7 +307,7 @@ export function CreateShout({ children, variant: mode, commentedShoutId,
           <DialogTitle className="text-xl font-bold">New Shout</DialogTitle>
         </DialogHeader>
         <div className="pt-2">
-          <ShoutComposer placeholder="What's new to you?"
+          <ShoutComposer placeholder="What do you want to shout?"
             onSubmitted={() => {
               setOpen(false);
               if (incrementCommentCounter) {

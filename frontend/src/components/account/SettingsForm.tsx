@@ -161,7 +161,7 @@ const Settings = () => {
         <Button variant="secondary"
           type="submit"
           form="edit-account-form"
-          className='rounded-xl bg-violet-500'
+          className='rounded-xl bg-signal text-ink'
           data-testid="save-changes-btn">
           Save Changes
         </Button>
@@ -172,7 +172,7 @@ const Settings = () => {
         onClick={() => bannerInputRef.current?.click()}
       >
       {/* Banner Image */}
-        <div className="relative bg-zinc-800 w-full h-40 group">
+        <div className="relative bg-muted w-full h-40 group">
           <CldImage
             width={800}
             height={400}
@@ -208,7 +208,7 @@ const Settings = () => {
             avatarInputRef.current?.click();
           }}
         >
-          <div className="relative w-24 h-24 rounded-full border-4 border-black overflow-hidden bg-zinc-900 group">
+          <div className="relative w-24 h-24 rounded-full border-4 border-background overflow-hidden bg-card group">
             <CldImage
               width="56"
               height="56"
@@ -255,8 +255,8 @@ const Settings = () => {
               control={form.control}
               name="name"
               render={({ field }) => (
-                <FormItem className="relative border rounded-md border-zinc-700 focus-within:border-violet-500 transition-colors group">
-                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-zinc-500 group-focus-within:text-violet-500">
+                <FormItem className="relative border rounded-md border-border focus-within:border-signal transition-colors group">
+                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-muted-foreground group-focus-within:text-signal-text">
                     Name
                   </FormLabel>
                   <FormControl>
@@ -276,8 +276,8 @@ const Settings = () => {
               control={form.control}
               name="bio"
               render={({ field }) => (
-                <FormItem className="relative border rounded-md border-zinc-700 focus-within:border-violet-500 transition-colors group">
-                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-zinc-500 group-focus-within:text-violet-500">
+                <FormItem className="relative border rounded-md border-border focus-within:border-signal transition-colors group">
+                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-muted-foreground group-focus-within:text-signal-text">
                     Bio
                   </FormLabel>
                   <FormControl>
@@ -297,8 +297,8 @@ const Settings = () => {
               control={form.control}
               name="location"
               render={({ field }) => (
-                <FormItem className="relative border rounded-md border-zinc-700 focus-within:border-violet-500 transition-colors group">
-                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-zinc-500 group-focus-within:text-violet-500">
+                <FormItem className="relative border rounded-md border-border focus-within:border-signal transition-colors group">
+                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-muted-foreground group-focus-within:text-signal-text">
                     Location
                   </FormLabel>
                   <FormControl>
@@ -318,8 +318,8 @@ const Settings = () => {
               control={form.control}
               name="website"
               render={({ field }) => (
-                <FormItem className="relative border rounded-md border-zinc-700 focus-within:border-violet-500 transition-colors group">
-                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-zinc-500 group-focus-within:text-violet-500">
+                <FormItem className="relative border rounded-md border-border focus-within:border-signal transition-colors group">
+                  <FormLabel className="absolute left-3 top-2.5 text-sm font-semibold text-muted-foreground group-focus-within:text-signal-text">
                     Website
                   </FormLabel>
                   <FormControl>

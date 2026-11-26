@@ -82,7 +82,7 @@ const SearchUsersInput = ({ variant }: SearchInputArgs) => {
             if (searchQuery.trim().length > 0) setIsOpen(true)
           }}
           className={`block p-2.5 pl-10 w-full text-sm rounded-full border-none bg-secondary`}
-          placeholder="Suche..."
+          placeholder="Search people"
         />
       </div>
 

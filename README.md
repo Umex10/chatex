@@ -1,71 +1,122 @@
-# Chatex
+<p align="center">
+  <img src="frontend/public/chatex-logo.svg" width="72" alt="Chatex logo"/>
+</p>
 
-A real-time chat application built with **Next.js** (frontend) and **Spring Boot** (backend), featuring a complete authentication system with JWT-based access and refresh tokens.
+<h1 align="center">Chatex</h1>
 
-## Screenshots
+<p align="center">
+  A small social network: short posts ("shouts"), follows, reshouts, comments and live direct messages.<br/>
+  <a href="https://chatex-five.vercel.app"><b>Live demo</b></a> &nbsp;|&nbsp;
+  <a href="#run-it-locally">Run it locally</a> &nbsp;|&nbsp;
+  <a href="#deep-dive-authentication">Auth deep dive</a>
+</p>
 
-<div align="center">
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white" alt="Java 21"/>
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot"/>
+  <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white" alt="Next.js"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/WebSocket-STOMP-15233b" alt="WebSocket STOMP"/>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/chatex-landing.jpg" width="100%" alt="Chatex landing page"/>
-  <br/>
-  <sub><b>Landing</b> — the entry point, with sign-up and sign-in.</sub>
-</div>
+</p>
+
+## Why I built it
+
+Chatex is my **learning project for Java, Spring Boot and Docker**. I already knew my way around Next.js, so I used a
+product I understand well (a Twitter-style feed with DMs) to learn the backend side properly: a REST API with
+Spring Security and JWT, a relational data model with JPA, real-time messaging over WebSocket, Postgres in
+Docker Compose, and tests on every layer.
+
+Frontend and backend are two separate apps that only talk over HTTP and WebSocket, the way they would in a
+real team.
+
+## What it does
+
+| | |
+|---|---|
+| <img src="docs/screenshots/chatex-feed.jpg" alt="Home feed"/> | **Feed.** Recent shouts from everyone, or only from people you follow. Like, comment, reshout or quote. |
+| <img src="docs/screenshots/chatex-thread.jpg" alt="Shout with comments"/> | **Threads.** Every shout has its own page with the full comment thread underneath. |
+| <img src="docs/screenshots/chatex-profile.jpg" alt="Profile page"/> | **Profiles.** Avatar, banner, bio, follower counts and tabs for shouts, comments, likes and media. |
+| <img src="docs/screenshots/chatex-chat.jpg" alt="Direct messages"/> | **Direct messages.** One-to-one chats over STOMP/WebSocket with read receipts and message requests. |
+
+**Light mode and mobile** work too:
 
 <table>
 <tr>
-<td width="50%" valign="top">
-  <img src="docs/screenshots/chatex-feed.jpg" width="100%" alt="Chatex feed with shouts, likes and reshouts"/>
-  <sub><b>Feed</b> — shouts with likes, reshouts and comments.</sub>
-</td>
-<td width="50%" valign="top">
-  <img src="docs/screenshots/chatex-chat.jpg" width="100%" alt="Chatex direct messages"/>
-  <sub><b>Chat</b> — direct messages over WebSocket, with seen state.</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-  <img src="docs/screenshots/chatex-profile.jpg" width="100%" alt="Chatex user profile"/>
-  <sub><b>Profile</b> — avatar, banner, bio, followers and the user's own shouts.</sub>
-</td>
-<td width="50%" valign="top">
-  <img src="docs/screenshots/chatex-signup.jpg" width="100%" alt="Chatex sign-up dialog"/>
-  <sub><b>Sign-up</b> — posts to <code>/api/v1/auth/sign-up</code>.</sub>
-</td>
+<td width="55%" valign="top"><img src="docs/screenshots/chatex-feed-light.jpg" width="100%" alt="Feed in light mode"/></td>
+<td width="15%" valign="top"><img src="docs/screenshots/mobile/chatex-landing.jpg" width="100%" alt="Landing page on mobile"/></td>
+<td width="15%" valign="top"><img src="docs/screenshots/mobile/chatex-feed.jpg" width="100%" alt="Feed on mobile"/></td>
+<td width="15%" valign="top"><img src="docs/screenshots/mobile/chatex-profile.jpg" width="100%" alt="Profile on mobile"/></td>
 </tr>
 </table>
 
-**On mobile** — the same app, responsive down to a bottom nav bar:
+## Tech stack
 
-<table>
-<tr>
-<td width="33%"><img src="docs/screenshots/mobile/chatex-landing.jpg" width="100%" alt="Chatex landing on mobile"/></td>
-<td width="33%"><img src="docs/screenshots/mobile/chatex-feed.jpg" width="100%" alt="Chatex feed on mobile"/></td>
-<td width="33%"><img src="docs/screenshots/mobile/chatex-profile.jpg" width="100%" alt="Chatex profile on mobile"/></td>
-</tr>
-</table>
+| Layer | What I used |
+|---|---|
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS, Redux Toolkit + RTK Query, react-hook-form + zod, STOMP.js |
+| Backend | Java 21, Spring Boot, Spring Security, Spring Data JPA / Hibernate, MapStruct, Lombok, jjwt |
+| Real-time | Spring WebSocket with a STOMP message broker |
+| Database | PostgreSQL (Docker Compose locally, Neon in production) |
+| Media | Cloudinary for avatars, banners and shout images |
+| Tests | JUnit + Spring Boot integration tests, Vitest unit/integration tests, Playwright end-to-end against a real backend and database |
+| Delivery | Multi-stage Dockerfile for the backend, Vercel for the frontend, Render for the API |
 
-## Tech Stack
+## What I learned
 
-| Layer    | Technology                          |
-|----------|-------------------------------------|
-| Frontend | Next.js, TypeScript, Tailwind CSS, Redux, Axios |
-| Backend  | Spring Boot, Spring Security, JPA/Hibernate     |
-| Auth     | JWT (Access + Refresh tokens), HS256 signing     |
-| Database | P-SQL (via Docker Compose)                  |
+- **Spring Security from the inside**: a custom filter chain, `OncePerRequestFilter` for JWT, and why the refresh token belongs in an `HttpOnly` cookie while the access token stays in memory.
+- **Modelling a social graph in SQL**: follows, likes, reshouts, quotes and comments as JPA relations.
+- **Authorization is not authentication**: every write checks that the caller owns the resource (deleting a shout, reading or deleting a chat).
+- **WebSocket auth**: passing the JWT through the STOMP `CONNECT` frame, since browsers can't set headers on the WebSocket handshake.
+- **Docker as the dev environment**: Postgres for local dev and a separate compose file for the E2E database, plus a slim multi-stage image for production that fits into 512 MB of RAM.
 
-## Project Structure
+## Run it locally
 
+Requirements: Docker, Node 20+, and either JDK 21 or just Docker for the backend.
+
+```bash
+# 1. Database
+docker compose up -d
+
+# 2. Backend (http://localhost:8080)
+cd backend && ./mvnw spring-boot:run
+#   or without a local JDK:
+#   docker build -t chatex-api backend && docker run --network host -e SPRING_PROFILES_ACTIVE=prod \
+#     -e PGHOST=localhost -e PGDATABASE=mydatabase -e PGUSER=myuser -e PGPASSWORD=secret chatex-api
+
+# 3. Frontend (http://localhost:3000)
+cd frontend && npm install --legacy-peer-deps
+echo "NEXT_PUBLIC_BACKEND_URL=http://localhost:8080" > .env.local
+npm run dev
+
+# 4. Optional: demo users and shouts
+python3 scripts/seed-demo.py
 ```
-chatex/
-├── frontend/          # Next.js application
-├── backend/           # Spring Boot application
-└── docker-compose.yml # Database & infrastructure
+
+### Tests
+
+```bash
+cd backend && ./mvnw test           # JUnit + Spring Boot integration tests
+cd frontend && npm run test:unit    # Vitest
+cd frontend && npm run test:e2e     # Playwright against a real backend + Postgres in Docker
 ```
 
-## Authentication Architecture
+## Deployment
+
+- **Frontend** on Vercel. `NEXT_PUBLIC_BACKEND_URL` points at the API.
+- **Backend** on Render's free tier via [`render.yaml`](render.yaml) (Docker, 512 MB).
+- **Database** on Neon's free Postgres. Connection values go into the `PG*` env vars.
+- **Keep-alive**: [`.github/workflows/keep-alive.yml`](.github/workflows/keep-alive.yml) pings `/api/v1/health` every 10 minutes so the free instance never goes to sleep. Set the repository variable `BACKEND_URL` to enable it.
+
+## Deep dive: authentication
 
 The authentication layer supports **user registration** and **sign-in**, issuing a short-lived **access token** (15 min) in the response body and a long-lived **refresh token** (30 days) as an HttpOnly cookie. A dedicated refresh endpoint allows the client to obtain a new access token without re-authenticating.
 
-### Key Design Decisions
+#### Key Design Decisions
 
 - **Access token** → sent in the JSON response body, stored client-side, attached via `Authorization: Bearer` header.
 - **Refresh token** → set as an `HttpOnly` cookie (`refresh_jwt`), not accessible to JavaScript — mitigating XSS-based token theft.
@@ -74,7 +125,7 @@ The authentication layer supports **user registration** and **sign-in**, issuing
 - **Token claims** → each JWT contains a `type_jwt` claim (`ACCESS` or `REFRESH`) to distinguish token types.
 - **Signing** → HMAC-SHA256 with a shared secret key.
 
-### Authentication Flow
+#### Authentication Flow
 
 ```mermaid
 sequenceDiagram
@@ -237,7 +288,7 @@ sequenceDiagram
     end
 ```
 
-### API Endpoints
+#### API Endpoints
 
 | Method | Endpoint                   | Description                              | Auth Required |
 |--------|----------------------------|------------------------------------------|---------------|
@@ -245,7 +296,7 @@ sequenceDiagram
 | POST   | `/api/v1/auth/sign-in`     | Sign in with username & key              | No            |
 | GET    | `/api/v1/auth/access-jwt`  | Get a new access token via refresh cookie| Refresh Cookie|
 
-### Token Lifecycle
+#### Token Lifecycle
 
 ```
 Sign-Up / Sign-In
@@ -259,17 +310,17 @@ Sign-Up / Sign-In
                 └──► New Access JWT (body) → another 15 minutes
 ```
 
-## Getting Started
+## Project structure
 
-```bash
-# Start the database
-docker compose up -d
-
-# Run the backend
-cd backend && ./mvnw spring-boot:run
-
-# Run the frontend
-cd frontend && npm install && npm run dev
+```
+chatex/
+├── frontend/            Next.js app
+├── backend/             Spring Boot app (+ Dockerfile)
+├── scripts/             Demo data seeder
+├── docker-compose.yml   Postgres for local development
+└── render.yaml          Backend deployment blueprint
 ```
 
-The frontend runs on `http://localhost:3000` and the backend on `http://localhost:8080`.
+---
+
+Built by [Umejr Dzinovic](https://github.com/Umex10) while learning Spring Boot and Docker.

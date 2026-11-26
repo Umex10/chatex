@@ -16,7 +16,7 @@ export default function SettingsModal() {
   return (
     <Dialog open={true} onOpenChange={() => router.back()}>
       <DialogContent 
-        className="h-full w-full max-w-none sm:max-w-[600px] sm:h-auto p-0 bg-black border-none sm:border-zinc-800 rounded-none sm:rounded-2xl overflow-y-auto"
+        className="h-full w-full max-w-none sm:max-w-[600px] sm:h-auto p-0 bg-background border-none sm:border-border rounded-none sm:rounded-2xl overflow-y-auto"
       >
         {/* Needed, otherwise an error would be thrown */}
         <VisuallyHidden>

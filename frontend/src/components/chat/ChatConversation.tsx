@@ -125,7 +125,7 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
   }
 
   return (
-    <div className='flex flex-col h-full w-full text-white'>
+    <div className='flex flex-col h-full w-full text-foreground'>
       {/* Header */}
       <div className='flex flex-row items-center  px-4 py-3'>
         <div className='flex items-center gap-3'>
@@ -138,13 +138,13 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
           >
             <ArrowLeft />
           </Button>
-          <div className='w-14 h-14 rounded-full overflow-hidden bg-zinc-800 flex items-center justify-center'>
+          <div className='w-14 h-14 rounded-full overflow-hidden bg-muted flex items-center justify-center'>
             <Avatar avatar={chatUser?.avatar ? "" : ""} />
           </div>
           <div className='flex items-center gap-1 font-bold text-xl'>
             {chatUser?.name}
             <BadgeCheck className="w-5 h-5 text-yellow-500 fill-current" />
-            <SquareAsterisk className="w-4 h-4 text-gray-400" />
+            <SquareAsterisk className="w-4 h-4 text-muted-foreground" />
           </div>
         </div>
       </div>
@@ -154,26 +154,26 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
 
         {/* Account Info Center */}
         <div className='flex flex-col items-center justify-center mt-6 mb-8 gap-1'>
-          <div className='w-14 h-14 rounded-full overflow-hidden bg-zinc-800 flex items-center justify-center mb-2'>
+          <div className='w-14 h-14 rounded-full overflow-hidden bg-muted flex items-center justify-center mb-2'>
             <Avatar avatar={chatUser?.avatar ? "" : ""} />
           </div>
           <div className='flex items-center gap-1 font-bold text-xl'>
             {chatUser?.username}
             <BadgeCheck className="w-5 h-5 text-yellow-500 fill-current" />
-            <SquareAsterisk className="w-4 h-4 text-gray-400" />
+            <SquareAsterisk className="w-4 h-4 text-muted-foreground" />
           </div>
-          <span className='text-gray-500 text-base'>@{chatUser?.username}</span>
-          <span className='text-gray-500 text-base'>{joinedAccountDate(chatUser?.createdUserAt ?? "")}</span>
+          <span className='text-muted-foreground text-base'>@{chatUser?.username}</span>
+          <span className='text-muted-foreground text-base'>{joinedAccountDate(chatUser?.createdUserAt ?? "")}</span>
 
           <Button variant="outline" className="mt-4 rounded-full bg-white text-black 
           font-bold px-6 py-2 border-none"
             onClick={() => router.push(`/${chatUser?.username}`)}>
-            Account anzeigen
+            View profile
           </Button>
         </div>
 
         <div className="flex justify-center mb-4">
-          <span className="text-gray-500 text-sm font-medium">Today</span>
+          <span className="text-muted-foreground text-sm font-medium">Today</span>
         </div>
 
         {messagesView.map((msg, index) => {
@@ -187,8 +187,8 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
             >
               <div
                 className={`px-4 py-2.5 max-w-[85%] sm:max-w-[60%] ${isMe
-                  ? 'bg-violet-600 text-white rounded-t-3xl rounded-bl-3xl rounded-br-sm'
-                  : 'bg-emerald-600 text-white rounded-t-3xl rounded-br-3xl rounded-bl-sm'
+                  ? 'bg-signal text-ink rounded-t-3xl rounded-bl-3xl rounded-br-sm'
+                  : 'bg-secondary text-foreground rounded-t-3xl rounded-br-3xl rounded-bl-sm'
                   }`}
               >
                 {/* {msg.image && (
@@ -210,7 +210,7 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
                             <Check className="w-4 h-4" />
                           ) : (
 
-                            <CheckCheck className="w-4 h-4 text-zinc-400 shadow-sm" />
+                            <CheckCheck className="w-4 h-4 text-muted-foreground shadow-sm" />
                           )}
                         </span>
 
@@ -226,7 +226,7 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
       </div>
 
       {/* Toolbar / Input Area */}
-      <div className='p-3 px-4 pb-4 border-t border-white/10 bg-gradient-to-b from-violet-600/50 to-slate-800'>
+      <div className='p-3 px-4 pb-4 border-t border-white/10 bg-card'>
         <div className='flex items-center gap-2 w-full'>
 
           <div className="relative flex-shrink-0" ref={emojiRef}>
@@ -234,7 +234,7 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
               type="button"
               variant="ghost"
               size="icon"
-              className="rounded-full w-10 h-10 bg-zinc-800/80 hover:bg-zinc-700 text-gray-200"
+              className="rounded-full w-10 h-10 bg-muted/80 hover:bg-accent text-foreground"
               onClick={() => setShowEmojiPicker((prev) => !prev)}
             >
               <Smile className="w-5 h-5" />
@@ -251,10 +251,10 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
             )}
           </div>
 
-          <div className="flex-1 bg-zinc-800/80 rounded-full px-4 py-2.5 flex flex-row items-center border border-transparent focus-within:border-[#1d9bf0]">
+          <div className="flex-1 bg-muted/80 rounded-full px-4 py-2.5 flex flex-row items-center border border-transparent focus-within:border-signal">
             <Input
               type="text"
-              className='w-full bg-transparent border-none outline-none focus:ring-0 text-[15px] text-white placeholder:text-gray-500'
+              className='w-full bg-transparent border-none outline-none focus:ring-0 text-[15px] text-foreground placeholder:text-muted-foreground'
               placeholder='Message'
               value={inputText}
               onKeyDown={handleKeyDown}
@@ -265,8 +265,8 @@ export default function ChatConversation({ chatId, messages, chatUser, meUser }:
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-full w-10 h-10 bg-zinc-800/80 hover:bg-zinc-700 
-            text-gray-200 flex-shrink-0"
+            className="rounded-full w-10 h-10 bg-muted/80 hover:bg-accent 
+            text-foreground flex-shrink-0"
             ref={buttonRef}
             onClick={() => send()}
           >

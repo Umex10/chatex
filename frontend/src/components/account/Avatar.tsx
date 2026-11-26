@@ -13,7 +13,7 @@ interface AvatarArgs {
  */
 const Avatar = ({avatar}: AvatarArgs) => {
   return (
-    <div className="w-14 h-14 bg-gray-200 rounded-full shrink-0 overflow-hidden flex items-center justify-center">
+    <div className="w-14 h-14 bg-muted rounded-full shrink-0 overflow-hidden flex items-center justify-center">
       {/* Cloudinary Image Renderer */}
       <CldImage
         width="56"

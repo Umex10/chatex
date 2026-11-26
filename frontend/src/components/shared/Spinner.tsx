@@ -6,10 +6,10 @@ const Spinner = () => {
     <div className="relative">
 
       {/* Static ring background */}
-      <div className="h-12 w-12 rounded-full border-4 border-violet-100"></div>
+      <div className="h-12 w-12 rounded-full border-4 border-signal/30"></div>
 
       {/* Animated spinning ring */}
-      <div className="absolute top-0 h-12 w-12 animate-spin rounded-full border-4 border-violet-600 border-t-transparent"></div>
+      <div className="absolute top-0 h-12 w-12 animate-spin rounded-full border-4 border-signal border-t-transparent"></div>
     </div>
   )
 }
