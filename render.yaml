@@ -1,5 +1,13 @@
-# Render Blueprint for the Chatex backend (free web service).
-# Database: a free Neon Postgres. Put its connection values into the PG* env vars.
+# Render Blueprint for the Chatex backend (free web service + free Postgres).
+# The database connection is wired automatically; no secrets need to be typed in.
+# Note: Render's free Postgres expires after 30 days. For a permanent free database,
+# create one on Neon and replace the PG* values below with its connection details.
+databases:
+  - name: chatex-db
+    plan: free
+    databaseName: chatex
+    user: chatex
+
 services:
   - type: web
     name: chatex-api
@@ -11,17 +19,17 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JWT_SECRET
+        generateValue: true
       - key: FRONTEND_URL
         value: https://chatex-five.vercel.app
       - key: PGHOST
-        sync: false
+        fromDatabase: { name: chatex-db, property: host }
       - key: PGPORT
-        value: "5432"
+        fromDatabase: { name: chatex-db, property: port }
       - key: PGDATABASE
-        sync: false
+        fromDatabase: { name: chatex-db, property: database }
       - key: PGUSER
-        sync: false
+        fromDatabase: { name: chatex-db, property: user }
       - key: PGPASSWORD
-        sync: false
-      - key: PGSSLMODE
-        value: require
+        fromDatabase: { name: chatex-db, property: password }
