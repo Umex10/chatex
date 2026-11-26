@@ -15,6 +15,13 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Chatex",
   description: "Post short shouts, follow people and keep talking in direct messages.",
+  metadataBase: new URL("https://chatex-five.vercel.app"),
+  openGraph: {
+    title: "Chatex: a small social network",
+    description: "Post short shouts, follow people and keep talking in direct messages.",
+    url: "https://chatex-five.vercel.app",
+    images: [{ url: "https://chatex-five.vercel.app/og.jpg", width: 1200, height: 630 }],
+  },
 };
 
 /**
