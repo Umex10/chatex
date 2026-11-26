@@ -49,7 +49,7 @@ public interface ChatService {
      *
      * @param chatId the ID of the chat to delete
      */
-    void deleteChat(UUID chatId);
+    void deleteChat(UUID chatId, UUID userId);
 
     void markAllMessagesAsSeen(UUID chatId, UUID userId);
 }

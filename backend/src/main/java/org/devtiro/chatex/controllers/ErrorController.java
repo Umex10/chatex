@@ -51,4 +51,20 @@ public class ErrorController {
 
     return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
   }
+
+  /**
+   * Handles AccessDeniedException thrown when a user acts on a resource they do not own.
+   *
+   * @return ResponseEntity with a 403 Forbidden status and an error message
+   */
+  @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+  public ResponseEntity<ApiError> handleAccessDeniedException(
+      org.springframework.security.access.AccessDeniedException ex) {
+    ApiError error = ApiError.builder()
+        .status(HttpStatus.FORBIDDEN.value())
+        .message(ex.getMessage())
+        .build();
+
+    return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
+  }
 }

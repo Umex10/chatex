@@ -99,7 +99,7 @@ public interface ShoutService {
   /**
    * Deletes the shout identified by the given ID.
    */
-  void deleteShout(UUID shoutId);
+  void deleteShout(UUID shoutId, UUID requesterId);
 
 
   /**

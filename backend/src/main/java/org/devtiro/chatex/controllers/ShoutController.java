@@ -286,8 +286,9 @@ public class ShoutController {
      * @return ResponseEntity with HTTP 200 OK and an empty body
      */
     @DeleteMapping(path = "/{shoutId}")
-    public ResponseEntity<Void> deleteShout(@PathVariable UUID shoutId) {
-        shoutService.deleteShout(shoutId);
+    public ResponseEntity<Void> deleteShout(@PathVariable UUID shoutId,
+            @RequestAttribute UUID userId) {
+        shoutService.deleteShout(shoutId, userId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 

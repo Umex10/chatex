@@ -128,9 +128,14 @@ public class ShoutServiceIpl implements ShoutService {
 
   /** {@inheritDoc} */
   @Override
-  public void deleteShout(UUID shoutId) {
+  public void deleteShout(UUID shoutId, UUID requesterId) {
 
     Shout shout = findShoutOrThrow(shoutId);
+
+    if (!shout.getUser().getId().equals(requesterId)) {
+      throw new org.springframework.security.access.AccessDeniedException(
+          "Only the author can delete this shout.");
+    }
 
     shoutRep.delete(shout);
   }

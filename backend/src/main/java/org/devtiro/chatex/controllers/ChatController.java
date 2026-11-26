@@ -88,9 +88,10 @@ public class ChatController {
    * @param chatId the unique identifier of the chat to delete
    * @return ResponseEntity without content, HTTP status 200 OK
    */
-  public ResponseEntity<Void> deleteChat(@PathVariable UUID chatId) {
+  public ResponseEntity<Void> deleteChat(@PathVariable UUID chatId,
+      @RequestAttribute UUID userId) {
 
-    chatService.deleteChat(chatId);
+    chatService.deleteChat(chatId, userId);
 
     return new ResponseEntity<Void>(HttpStatus.OK);
   }

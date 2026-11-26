@@ -60,6 +60,7 @@ public class ChatServiceIpl implements ChatService {
     Chat chat = chatRep.findChatWithMessages(chatId)
         .orElseThrow(() -> new EntityNotFoundException("Chat with id " + chatId + " not found"));
 
+    requireParticipant(chat, userId);
     messageRep.markAllMessagesAsSeen(chatId, userId);
     return chat;
   }
@@ -96,8 +97,22 @@ public class ChatServiceIpl implements ChatService {
    * {@inheritDoc}
    */
   @Override
-  public void deleteChat(UUID chatId) {
-    chatRep.deleteById(chatId);
+  public void deleteChat(UUID chatId, UUID userId) {
+    Chat chat = chatRep.findById(chatId)
+        .orElseThrow(() -> new EntityNotFoundException("Chat with id " + chatId + " not found"));
+
+    requireParticipant(chat, userId);
+    chatRep.delete(chat);
+  }
+
+  /** Throws if the given user is not one of the two people in the chat. */
+  private void requireParticipant(Chat chat, UUID userId) {
+    boolean isParticipant = chat.getMe().getId().equals(userId)
+        || chat.getChatUser().getId().equals(userId);
+    if (!isParticipant) {
+      throw new org.springframework.security.access.AccessDeniedException(
+          "You are not part of this chat.");
+    }
   }
 
 @Override
