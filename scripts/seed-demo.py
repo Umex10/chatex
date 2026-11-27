@@ -1,12 +1,21 @@
 """Seed a local Chatex backend with demo users, shouts, follows, likes and comments.
 
 Usage: python3 scripts/seed-demo.py [http://localhost:8080]
-All accounts use the password in DEMO_KEY. Local/demo use only.
+Local runs use a fixed password, hosted backends prompt for one.
 """
-import json, sys, urllib.request
+import getpass, json, sys, urllib.request
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080") + "/api/v1"
-DEMO_KEY = "demo-chatex-2026"
+HOST = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080"
+BASE = HOST + "/api/v1"
+
+# Local runs use a fixed demo password. For a hosted backend you type your own,
+# so nobody can sign in to the demo accounts with a password from this repo.
+if HOST.startswith("http://localhost"):
+    DEMO_KEY = "demo-chatex-2026"
+else:
+    DEMO_KEY = getpass.getpass("Password for the demo accounts (min. 6 characters): ")
+    if len(DEMO_KEY) < 6:
+        sys.exit("Password is too short, nothing was created.")
 
 USERS = [
     ("Mira Kovac", "mira", "Frontend dev from Graz. Coffee, CSS and long walks."),
@@ -71,4 +80,4 @@ if first:
     call("POST", f"/shout/{first}/comment", tokens["tarik"], {"text": "Do you rotate the refresh token on every use?", "images": []})
     call("POST", f"/shout/{shout_ids['mira'][1]}/reShout", tokens["lena"])
 
-print("Seeded", len(names), "users. Password for all:", "see DEMO_KEY in this file")
+print("Done: seeded", len(names), "users:", ", ".join(names))
